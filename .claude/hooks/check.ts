@@ -22,13 +22,22 @@ if (filePath === undefined) process.exit(0);
 const cwd = process.env["CLAUDE_PROJECT_DIR"] ?? process.cwd();
 
 // Formatting is deterministic, so apply it rather than report it. Unsupported or ignored
-// files are skipped silently.
-await $`bun x oxfmt --no-error-on-unmatched-pattern ${filePath}`.cwd(cwd).quiet().nothrow();
+// files are skipped silently; a failure means the file doesn't parse (e.g. malformed JSON).
+const fmt = await $`./node_modules/.bin/oxfmt --no-error-on-unmatched-pattern ${filePath}`
+  .cwd(cwd)
+  .quiet()
+  .nothrow();
+if (fmt.exitCode !== 0) {
+  console.error(
+    `oxfmt couldn't format ${filePath}:\n${fmt.stdout.toString()}${fmt.stderr.toString()}`,
+  );
+  process.exit(2);
+}
 
 if (!/\.[cm]?[jt]sx?$/u.test(filePath)) process.exit(0);
 
 // Lint the whole project: a type change in one file can break another.
-const result = await $`bun x oxlint --format agent`.cwd(cwd).quiet().nothrow();
+const result = await $`./node_modules/.bin/oxlint --format agent`.cwd(cwd).quiet().nothrow();
 if (result.exitCode === 0) process.exit(0);
 
 const lines = result.stdout.toString().trim().split("\n");
