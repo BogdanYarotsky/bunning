@@ -1,30 +1,45 @@
 {
   "compilerOptions": {
-    // Environment setup & latest features
-    "lib": ["ESNext"],
+    // Environment
+    "lib": ["ESNext"], // no DOM: a CLI shouldn't compile against window/document
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
-    "jsx": "react-jsx",
-    "allowJs": true,
     "types": ["bun"],
 
-    // Bundler mode
+    // Bundler mode (Bun runs TS directly)
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
 
-    // Best practices
-    "strict": true,
-    "skipLibCheck": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true,
+    // Language surface: TS is "JS + types", nothing else
+    "allowJs": false,
+    "erasableSyntaxOnly": true, // no enum/namespace/parameter properties; use `as const` unions
 
-    // Some stricter flags (disabled by default)
-    "noUnusedLocals": false,
-    "noUnusedParameters": false,
-    "noPropertyAccessFromIndexSignature": false
+    // Type soundness
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true, // `x?: T` is not `x: T | undefined`
+    "noPropertyAccessFromIndexSignature": true, // dynamic keys must be written obj["key"]
+    "noUncheckedSideEffectImports": true,
+
+    // Control flow
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "allowUnreachableCode": false, // error, not an editor hint
+    "allowUnusedLabels": false,
+
+    // Dead code (prefix required-but-unused params with `_`)
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // Print full types in errors instead of truncating with "..."
+    "noErrorTruncation": true,
+
+    // Third-party .d.ts often fail strict flags and can't be fixed here;
+    // checking them would pressure loosening our own gates.
+    "skipLibCheck": true
   }
 }
