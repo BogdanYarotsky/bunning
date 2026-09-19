@@ -35,7 +35,7 @@
 
 ## Roadmap
 
-~~Strict TS/Bun config~~ → ~~lint/format (oxlint + oxfmt)~~ → ~~CI (GitHub Actions running `bun run check`)~~ → contract tests (help/output snapshots) → releases (`bun build --compile` binaries).
+Next: contract tests (help/output snapshots) → releases (`bun build --compile` binaries).
 
 ## Known gaps (not enforced by tools; follow them anyway)
 

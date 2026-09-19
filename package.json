@@ -6,7 +6,6 @@
     "bunning": "src/cli.ts"
   },
   "type": "module",
-  "module": "src/cli.ts",
   "scripts": {
     "cli": "bun src/cli.ts",
     "check": "bun run fmt:check && bun run lint && bun run test",

@@ -17,20 +17,13 @@ afterEach(() => {
 });
 
 // exitOverride() makes Commander throw instead of calling process.exit,
-// and configureOutput() captures help/error text instead of printing it.
+// and configureOutput() silences help/error text instead of printing it.
 async function run(...args: readonly string[]) {
-  const stderr: string[] = [];
   const program = createProgram();
   for (const cmd of [program, ...program.commands]) {
-    cmd.exitOverride().configureOutput({
-      writeOut: () => {},
-      writeErr: (s) => {
-        stderr.push(s);
-      },
-    });
+    cmd.exitOverride().configureOutput({ writeOut: () => {}, writeErr: () => {} });
   }
   await program.parseAsync(args, { from: "user" });
-  return stderr.join("");
 }
 
 // bun-types declares `.rejects` matchers as sync (void), so awaiting them is a

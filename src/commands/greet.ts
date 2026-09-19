@@ -29,8 +29,6 @@ Examples:
   $ bunning greet Ada --lang es --times 3 --shout`,
     )
     .action((name, options) => {
-      // name: string
-      // options: { shout?: true; times: number; lang: "en" | "es" | "de" }
       let line = `${GREETINGS[options.lang]}, ${name}!`;
       if (options.shout) line = line.toUpperCase();
       for (let i = 0; i < options.times; i++) console.log(line);
