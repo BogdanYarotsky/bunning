@@ -10,10 +10,6 @@ dist
 coverage
 *.lcov
 
-# logs
-logs
-_.log
-
 # dotenv environment variable files
 .env
 .env.development.local
