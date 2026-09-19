@@ -1,5 +1,6 @@
 #!/usr/bin/env bun
 import { Command } from "@commander-js/extra-typings";
+
 import pkg from "../package.json";
 import { greetCommand } from "./commands/greet.ts";
 

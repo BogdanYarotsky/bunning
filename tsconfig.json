@@ -1,7 +1,7 @@
 {
   // `**` skips dot-directories: list any that hold TypeScript, or their files get linted
   // without these compiler settings. Check with `bunx tsc --showConfig`.
-  "include": ["**/*.ts", ".claude/**/*.ts"],
+  "include": ["**/*", ".claude/**/*"],
   "exclude": ["node_modules", "dist", "out", "coverage"],
   "compilerOptions": {
     // Environment

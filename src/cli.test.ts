@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
+
 import { CommanderError } from "@commander-js/extra-typings";
+
 import { createProgram } from "./cli.ts";
 
 let logs: string[];

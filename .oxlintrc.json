@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -27,6 +27,20 @@
       }
     ],
     "typescript/use-unknown-in-catch-callback-variable": "error",
+    "typescript/restrict-template-expressions": [
+      "error",
+      { "allowAny": false, "allowNullish": false }
+    ],
+    "typescript/restrict-plus-operands": [
+      "error",
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": false,
+        "allowRegExp": false
+      }
+    ],
     "no-var": "error",
     "prefer-const": "error",
     "no-empty": "error",
