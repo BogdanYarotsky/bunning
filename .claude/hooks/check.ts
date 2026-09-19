@@ -40,7 +40,12 @@ if (!/\.[cm]?[jt]sx?$/u.test(filePath)) process.exit(0);
 const result = await $`./node_modules/.bin/oxlint --format agent`.cwd(cwd).quiet().nothrow();
 if (result.exitCode === 0) process.exit(0);
 
-const lines = result.stdout.toString().trim().split("\n");
+// Include stderr: startup failures (e.g. a missing binary, a bad flag) print only there.
+const lines = [result.stdout, result.stderr]
+  .map((output) => output.toString().trim())
+  .filter((output) => output !== "")
+  .join("\n")
+  .split("\n");
 const shown = lines.slice(0, MAX_LINES).join("\n");
 const more = lines.length > MAX_LINES ? `\n… ${lines.length - MAX_LINES} more lines` : "";
 console.error(`oxlint found problems after editing ${filePath}:\n${shown}${more}`);
