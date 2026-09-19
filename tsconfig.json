@@ -1,4 +1,8 @@
 {
+  // `**` skips dot-directories: list any that hold TypeScript, or their files get linted
+  // without these compiler settings. Check with `bunx tsc --showConfig`.
+  "include": ["**/*.ts", ".claude/**/*.ts"],
+  "exclude": ["node_modules", "dist", "out", "coverage"],
   "compilerOptions": {
     // Environment
     "lib": ["ESNext"], // no DOM: a CLI shouldn't compile against window/document
@@ -38,8 +42,9 @@
     // Print full types in errors instead of truncating with "..."
     "noErrorTruncation": true,
 
-    // Third-party .d.ts often fail strict flags and can't be fixed here;
-    // checking them would pressure loosening our own gates.
+    // Skips type-checking every .d.ts file, first-party ones included. Third-party .d.ts
+    // often fail strict flags and can't be fixed here; checking them would pressure
+    // loosening our own gates. Write first-party code as .ts, not .d.ts.
     "skipLibCheck": true
   }
 }
