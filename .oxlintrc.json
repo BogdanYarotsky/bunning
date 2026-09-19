@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "jest"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -18,6 +18,11 @@
     "no-await-in-loop": "off",
     "typescript/prefer-readonly-parameter-types": "off",
     "typescript/no-explicit-any": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/strict-boolean-expressions": [
+      "error",
+      { "allowString": false, "allowNumber": false }
+    ],
     "typescript/no-non-null-assertion": "error",
     "typescript/no-floating-promises": [
       "error",
@@ -62,6 +67,10 @@
           {
             "name": "commander",
             "message": "Import from @commander-js/extra-typings so options and arguments are typed."
+          },
+          {
+            "name": "bun:test",
+            "message": "Use the test globals (test, expect, jest.spyOn, ...): the jest lint rules don't see bun:test imports."
           }
         ]
       }

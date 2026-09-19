@@ -8,9 +8,10 @@
   "type": "module",
   "scripts": {
     "cli": "bun src/cli.ts",
-    "check": "bun run fmt:check && bun run lint && bun run test",
+    "check": "bun run fmt:check && bun run lint && bun run lint:suppressions && bun run test",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "lint:suppressions": "git grep --untracked -nE '(eslint|oxlint)-disable' -- ':!*.md'; test $? = 1",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "test": "CI=true bun test",

@@ -1,21 +1,18 @@
-import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
-
 import { CommanderError } from "@commander-js/extra-typings";
 
 import { createProgram } from "./cli.ts";
 
 let logs: string[];
-let logSpy: ReturnType<typeof spyOn<Console, "log">>;
 
 beforeEach(() => {
   logs = [];
-  logSpy = spyOn(console, "log").mockImplementation((...args: readonly unknown[]) => {
+  jest.spyOn(console, "log").mockImplementation((...args: readonly unknown[]) => {
     logs.push(args.join(" "));
   });
 });
 
 afterEach(() => {
-  logSpy.mockRestore();
+  jest.restoreAllMocks();
 });
 
 // exitOverride() makes Commander throw instead of calling process.exit,

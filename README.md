@@ -15,7 +15,7 @@ bun run cli greet Ada --lang es
 ## Checks
 
 ```bash
-bun run check   # oxfmt --check + oxlint (lint + type-check) + tests; CI and the pre-commit hook run the same
+bun run check   # oxfmt --check + oxlint (lint + type-check) + no suppression comments + tests; CI and the pre-commit hook run the same
 bun run fmt     # format everything with oxfmt
 bun run lint    # oxlint with type-aware rules and TypeScript 7 type-checking
 ```

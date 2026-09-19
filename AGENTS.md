@@ -13,7 +13,7 @@
 
 ## Workflow
 
-- Before calling any change done: `bun run check` must pass. It runs `oxfmt --check`, then `oxlint` (lint + type-aware rules + full TypeScript type-check), then `bun test` with `CI=true` (which makes Bun reject `.only`).
+- Before calling any change done: `bun run check` must pass. It runs `oxfmt --check`, then `oxlint` (lint + type-aware rules + full TypeScript type-check), then `lint:suppressions` (rejects `oxlint-disable`/`eslint-disable` comments, which oxlint itself would honour), then `bun test` with `CI=true` (which makes Bun reject `.only`).
 - Formatting is never hand-tuned: run `bun run fmt` (the Claude Code hook also formats each edited file). `bun run lint:fix` applies safe lint fixes.
 - New behavior comes with tests. Bug fixes come with a test that failed before the fix.
 
@@ -39,9 +39,7 @@ Next: contract tests (help/output snapshots) → releases (`bun build --compile`
 
 ## Known gaps (not enforced by tools; follow them anyway)
 
-- oxlint honours disable comments that suppress a real error (only unused ones are rejected), so `oxlint-disable`/`eslint-disable`, and `@ts-nocheck` behind one, would pass the gate.
-- The `.skip`/`.only`/`.if`/... restrictions match the names `test`, `it` and `describe`; importing them under another name bypasses them.
-- `expect(value)` without a matcher asserts nothing and still passes.
+- The `.skip`/`.only`/`.if`/... restrictions match the names `test`, `it` and `describe`; aliasing them (`const t = test`) bypasses them.
 
 ## Bun
 

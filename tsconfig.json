@@ -9,7 +9,7 @@
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
-    "types": ["bun"],
+    "types": ["bun", "bun-types/test-globals"],
 
     // Bundler mode (Bun runs TS directly)
     "moduleResolution": "bundler",
