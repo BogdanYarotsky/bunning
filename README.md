@@ -15,7 +15,9 @@ bun run cli greet Ada --lang es
 ## Checks
 
 ```bash
-bun run check   # typecheck + tests, the same gate CI will run
+bun run check   # oxfmt --check + oxlint (lint + type-check) + tests, the same gate CI will run
+bun run fmt     # format everything with oxfmt
+bun run lint    # oxlint with type-aware rules and TypeScript 7 type-checking
 ```
 
-Built with [Bun](https://bun.com) and TypeScript 7.
+Built with [Bun](https://bun.com), TypeScript 7, [oxlint](https://oxc.rs/docs/guide/usage/linter) (+ `oxlint-tsgolint`) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter).

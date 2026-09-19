@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun \"${CLAUDE_PROJECT_DIR}/.claude/hooks/typecheck.ts\"",
+            "command": "bun \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check.ts\"",
             "timeout": 60
           }
         ]
