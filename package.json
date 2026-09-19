@@ -9,6 +9,7 @@
   },
   "scripts": {
     "cli": "bun src/cli.ts",
+    "check": "bun run typecheck && bun test",
     "typecheck": "tsc --noEmit",
     "typecheck:watch": "tsc --noEmit --watch"
   },

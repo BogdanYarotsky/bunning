@@ -4,6 +4,44 @@ globs: "*.ts, *.tsx, *.html, *.css, *.js, *.jsx, package.json"
 alwaysApply: false
 ---
 
+# bunning: a conveyor belt for AI-built CLIs
+
+**The product is the process, not the CLI.** `bunning` is a deliberately small Bun + TypeScript CLI used as a test bed for building CLI apps with LLMs. The goal is a pipeline where everything deterministic (types, tests, conventions, CI, the CLI contract) is strict and frictionless, so non-deterministic LLM output is shaped and verified on its way to `main`. The `greet` command is a placeholder; the tooling around it is what matters.
+
+## Principles
+
+- **Enforce with tools, not prose.** If a rule matters, make a check fail (tsc, tests, lint, CI). Prefer adding a gate over adding an instruction to this file.
+- **Never loosen a gate to get green.** No `any`, `@ts-ignore`/`@ts-expect-error`, `.skip`/`.todo`, or relaxed config to make a check pass. Fix the code, or stop and ask.
+- **Strict by default.** When choosing between strict and lenient (TS flags, parsers, validation), choose strict.
+- **One command locally = CI.** `bun run check` is the gate. CI runs the same thing, so if it passes locally it passes in CI.
+- **Boring, uniform conventions.** Every command looks the same, so humans and LLMs can pattern-match instead of inventing.
+- **The CLI contract is explicit and tested.** Commands, flags, output and exit codes are an API; changes to them are deliberate and visible in tests.
+
+## Workflow
+
+- Before calling any change done: `bun run check` (typecheck + tests) must pass.
+- New behavior comes with tests. Bug fixes come with a test that failed before the fix.
+
+## Conventions
+
+- CLI framework: Commander. Always import from `@commander-js/extra-typings` (never `commander`) so options and arguments are typed.
+- One command per file in `src/commands/<name>.ts`, exported as a factory (`export const fooCommand = () => new Command("foo")...`) and registered in `createProgram()` in `src/cli.ts`. Factories, not shared instances: Commander keeps parsed state on the instance.
+- Validate input with custom parsers that throw `InvalidArgumentError`, and enums with `new Option(...).choices([...] as const)`.
+- Every command's help ends with an `Examples:` section (`.addHelpText("after", ...)`).
+- Tests use the `run()` helper in `src/cli.test.ts` (it uses `exitOverride()` + `configureOutput()`, so nothing calls `process.exit`).
+
+## CLI contract (target; not all implemented yet)
+
+- stdout carries data; stderr carries diagnostics, progress and errors.
+- `--json` gives machine-readable output for any command that returns data.
+- Never prompt when stdin is not a TTY; every prompt has a flag equivalent.
+- Meaningful exit codes; error messages say how to fix the problem.
+- No color, spinners or other TTY-only output when not on a TTY; respect `NO_COLOR`.
+
+## Roadmap
+
+Strict TS/Bun config → lint/format → CI (GitHub Actions running `bun run check`) → contract tests (help/output snapshots) → releases (`bun build --compile` binaries).
+
 Default to using Bun instead of Node.js.
 
 - Use `bun <file>` instead of `node <file>` or `ts-node <file>`

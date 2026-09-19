@@ -1,23 +1,21 @@
 # bunning
 
-To install dependencies:
+A test bed for **building CLI apps with AI**. The CLI itself is intentionally tiny; the point is the process around it: strict TypeScript, tests, conventions, CI/CD and an explicit CLI contract. These are set up so that LLM-written code passes through deterministic checks before it lands.
+
+Project goals, principles and conventions live in [CLAUDE.md](CLAUDE.md), which both humans and agents follow.
+
+## Usage
 
 ```bash
 bun install
-```
-
-To run the CLI:
-
-```bash
 bun run cli --help
 bun run cli greet Ada --lang es
 ```
 
-Tests and typecheck:
+## Checks
 
 ```bash
-bun test
-bun run typecheck
+bun run check   # typecheck + tests, the same gate CI will run
 ```
 
-This project was created using `bun init` in bun v1.4.2. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+Built with [Bun](https://bun.com) and TypeScript 7.
