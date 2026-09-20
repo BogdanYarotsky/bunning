@@ -12,5 +12,19 @@
       ".mjs": "javascript",
       ".cjs": "javascript"
     }
+  },
+  "oxlint": {
+    "command": "bun",
+    "args": ["x", "oxlint", "--lsp"],
+    "extensionToLanguage": {
+      ".ts": "typescript",
+      ".tsx": "typescriptreact",
+      ".mts": "typescript",
+      ".cts": "typescript",
+      ".js": "javascript",
+      ".jsx": "javascriptreact",
+      ".mjs": "javascript",
+      ".cjs": "javascript"
+    }
   }
 }

@@ -1,0 +1,3 @@
+[test]
+# Adds `expect.hasAssertions()` to every test; see src/test-preload.ts.
+preload = ["./src/test-preload.ts"]

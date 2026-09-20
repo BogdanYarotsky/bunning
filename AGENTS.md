@@ -14,7 +14,8 @@
 ## Workflow
 
 - Before calling any change done: `bun run check` must pass. It runs `oxfmt --check`, then `oxlint` (lint + type-aware rules + full TypeScript type-check), then `lint:suppressions` (rejects `oxlint-disable`/`eslint-disable` comments, which oxlint itself would honour), then `bun test` with `CI=true` (which makes Bun reject `.only`).
-- Formatting is never hand-tuned: run `bun run fmt` (the Claude Code hook also formats each edited file). `bun run lint:fix` applies safe lint fixes.
+- Formatting is never hand-tuned: run `bun run fmt` (the Claude Code hook also formats each edited file, and applies oxlint's safe fixes to it). `bun run lint:fix` applies safe lint fixes across the project.
+- Don't pass `--format` to `oxlint`: it detects agent environments (`CLAUDECODE`, `CODEX_SANDBOX`, `CURSOR_AGENT`, ...) and emits one line per diagnostic there, while keeping code frames and a summary for a human terminal and for CI. Pinning a format loses one side of that.
 - New behavior comes with tests. Bug fixes come with a test that failed before the fix.
 
 ## Conventions
@@ -24,6 +25,8 @@
 - Validate input with custom parsers that throw `InvalidArgumentError`, and enums with `new Option(...).choices([...] as const)`.
 - Every command's help ends with an `Examples:` section (`.addHelpText("after", ...)`).
 - Tests use the `run()` helper in `src/cli.test.ts` (it uses `exitOverride()` + `configureOutput()`, so nothing calls `process.exit`).
+- Import test functions from `bun:test`; don't rely on globals (they aren't typed, on purpose — see Known gaps). Every test must reach at least one matcher: `expect.hasAssertions()` runs before each one, so a test that asserts nothing fails.
+- Don't use `.concurrent` in a file whose tests capture process-global state (`console` spies, `process.exitCode`/`cwd`/`env`): `bun test` shares one global per file, so concurrent tests race on it. To speed a large suite up, reach for `bun test --parallel`, which spreads _files_ across workers and gives each a fresh global.
 
 ## CLI contract (target; not all implemented yet)
 
@@ -39,9 +42,9 @@ Next: contract tests (help/output snapshots) → releases (`bun build --compile`
 
 ## Known gaps (not enforced by tools; follow them anyway)
 
-- oxlint's jest plugin (`valid-expect`, `expect-expect`, `no-conditional-expect`) doesn't recognise `bun:test` imports, so none of its rules apply. Enabling them would mean dropping the imports for Bun's test globals and banning `bun:test`, which fights every LLM's default; tests stay idiomatic instead. Revisit if oxlint ships the jest `globalPackage` setting (oxc#23290).
-- Consequently, `expect(value)` without a matcher asserts nothing and still passes, and a test with no assertion at all passes too.
-- The `.skip`/`.only`/`.if`/... restrictions match the names `test`, `it` and `describe`; importing them under another name, or aliasing them (`const t = test`), bypasses them.
+- oxlint's jest plugin mostly doesn't recognise `bun:test` imports: of the rules that matter here only `no-conditional-in-test` fires, while `valid-expect`, `expect-expect`, `no-conditional-expect` and `no-focused-tests` see nothing. Enabling the plugin would mean dropping the imports for Bun's test globals, which needs `bun-types/test-globals` in `tsconfig.json` — and that declares `test`, `expect`, `jest`, `xit`, ... in _every_ file, so production code could call `expect()` and pass the gate. Explicit imports also match the API oxlint will have to support, so they adapt to a fix instead of needing unwinding. Revisit if oxlint ships the jest `globalPackage` setting (oxc#23290).
+- `expect.hasAssertions()` (src/test-preload.ts, wired up by bunfig.toml) covers the worst of what that leaves: a matcher-less `expect(value)`, a test with no assertion, and an assertion in a branch never entered all fail. It enforces a minimum, not a contract — one matcher satisfies it, so a passing assertion still hides a second one that never ran.
+- `no-restricted-properties` only matches `Identifier.property`, so `.skip`/`.only`/`.todo` slip past it behind anything chained: `test.concurrent.skip(...)`, `test.each([...]).skip(...)`, or an alias (`const t = test; t.skip(...)`, or importing under another name). oxlint has no `no-restricted-syntax`, and banning the intermediates costs more than the gap is worth. The runtime catches what matters anyway: `CI=true` fails the run on `.only` however it's written, and a skipped test still shows as `1 skip` in the summary.
 
 ## Bun
 
