@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "jest"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -67,10 +67,6 @@
           {
             "name": "commander",
             "message": "Import from @commander-js/extra-typings so options and arguments are typed."
-          },
-          {
-            "name": "bun:test",
-            "message": "Use the test globals (test, expect, jest.spyOn, ...): the jest lint rules don't see bun:test imports."
           }
         ]
       }

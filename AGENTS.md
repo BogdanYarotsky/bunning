@@ -39,7 +39,9 @@ Next: contract tests (help/output snapshots) → releases (`bun build --compile`
 
 ## Known gaps (not enforced by tools; follow them anyway)
 
-- The `.skip`/`.only`/`.if`/... restrictions match the names `test`, `it` and `describe`; aliasing them (`const t = test`) bypasses them.
+- oxlint's jest plugin (`valid-expect`, `expect-expect`, `no-conditional-expect`) doesn't recognise `bun:test` imports, so none of its rules apply. Enabling them would mean dropping the imports for Bun's test globals and banning `bun:test`, which fights every LLM's default; tests stay idiomatic instead. Revisit if oxlint ships the jest `globalPackage` setting (oxc#23290).
+- Consequently, `expect(value)` without a matcher asserts nothing and still passes, and a test with no assertion at all passes too.
+- The `.skip`/`.only`/`.if`/... restrictions match the names `test`, `it` and `describe`; importing them under another name, or aliasing them (`const t = test`), bypasses them.
 
 ## Bun
 
