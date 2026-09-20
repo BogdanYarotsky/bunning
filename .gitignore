@@ -26,3 +26,6 @@ coverage
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Claude Code local overrides
+.claude/settings.local.json

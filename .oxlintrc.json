@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node"],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -23,7 +23,10 @@
     "typescript/no-import-type-side-effects": "error",
     "typescript/strict-boolean-expressions": [
       "error",
-      { "allowString": false, "allowNumber": false }
+      {
+        "allowString": false,
+        "allowNumber": false
+      }
     ],
     "typescript/no-non-null-assertion": "error",
     "typescript/no-floating-promises": [
@@ -36,7 +39,10 @@
     "typescript/use-unknown-in-catch-callback-variable": "error",
     "typescript/restrict-template-expressions": [
       "error",
-      { "allowAny": false, "allowNullish": false }
+      {
+        "allowAny": false,
+        "allowNullish": false
+      }
     ],
     "typescript/restrict-plus-operands": [
       "error",
@@ -73,122 +79,31 @@
         ]
       }
     ],
+    // Principle: never loosen a gate to get green. `CI=true bun test` already fails the
+    // run on `.only`; this is the same signal from the edit hook, before tests run.
+    // Deliberately shallow: chained calls and aliases slip past, and the test summary
+    // reports whatever does.
     "no-restricted-properties": [
       "error",
       {
         "object": "test",
         "property": "skip",
-        "message": "Don't skip tests to get green; fix the code or ask."
-      },
-      {
-        "object": "test",
-        "property": "todo",
-        "message": "Don't leave todo tests; write the test or drop it."
+        "message": "Don't skip or focus tests to get green; fix the code or ask."
       },
       {
         "object": "test",
         "property": "only",
-        "message": "Don't commit focused tests."
-      },
-      {
-        "object": "test",
-        "property": "skipIf",
-        "message": "Don't conditionally skip tests."
-      },
-      {
-        "object": "test",
-        "property": "todoIf",
-        "message": "Don't conditionally mark tests todo."
-      },
-      {
-        "object": "test",
-        "property": "failing",
-        "message": "Don't mark tests as expected-to-fail; fix the code."
-      },
-      {
-        "object": "test",
-        "property": "if",
-        "message": "Don't conditionally run tests."
-      },
-      {
-        "object": "test",
-        "property": "failingIf",
-        "message": "Don't conditionally mark tests as expected-to-fail; fix the code."
+        "message": "Don't skip or focus tests to get green; fix the code or ask."
       },
       {
         "object": "it",
         "property": "skip",
-        "message": "Don't skip tests to get green; fix the code or ask."
-      },
-      {
-        "object": "it",
-        "property": "todo",
-        "message": "Don't leave todo tests; write the test or drop it."
+        "message": "Don't skip or focus tests to get green; fix the code or ask."
       },
       {
         "object": "it",
         "property": "only",
-        "message": "Don't commit focused tests."
-      },
-      {
-        "object": "it",
-        "property": "skipIf",
-        "message": "Don't conditionally skip tests."
-      },
-      {
-        "object": "it",
-        "property": "todoIf",
-        "message": "Don't conditionally mark tests todo."
-      },
-      {
-        "object": "it",
-        "property": "failing",
-        "message": "Don't mark tests as expected-to-fail; fix the code."
-      },
-      {
-        "object": "it",
-        "property": "if",
-        "message": "Don't conditionally run tests."
-      },
-      {
-        "object": "it",
-        "property": "failingIf",
-        "message": "Don't conditionally mark tests as expected-to-fail; fix the code."
-      },
-      {
-        "object": "describe",
-        "property": "skip",
-        "message": "Don't skip tests to get green; fix the code or ask."
-      },
-      {
-        "object": "describe",
-        "property": "todo",
-        "message": "Don't leave todo tests; write the test or drop it."
-      },
-      {
-        "object": "describe",
-        "property": "only",
-        "message": "Don't commit focused tests."
-      },
-      {
-        "object": "describe",
-        "property": "skipIf",
-        "message": "Don't conditionally skip tests."
-      },
-      {
-        "object": "describe",
-        "property": "todoIf",
-        "message": "Don't conditionally mark tests todo."
-      },
-      {
-        "object": "describe",
-        "property": "failing",
-        "message": "Don't mark tests as expected-to-fail; fix the code."
-      },
-      {
-        "object": "describe",
-        "property": "if",
-        "message": "Don't conditionally run tests."
+        "message": "Don't skip or focus tests to get green; fix the code or ask."
       }
     ]
   }

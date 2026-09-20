@@ -48,7 +48,11 @@ if (!isSource && !isConfig) process.exit(0);
 
 // Safe lint fixes are as deterministic as formatting, so apply them instead of spending a
 // round-trip reporting them. Scoped to the edited file so unrelated files are never
-// rewritten behind Claude's back, then re-formatted because a fix can undo oxfmt's output.
+// rewritten behind Claude's back.
+//
+// The re-format afterwards is load-bearing, not belt-and-braces: `oxlint --fix` rewrites
+// source without regard for the print width, so e.g. `import/no-duplicates` merges imports
+// into `{ a,b,c }` and leaves the file failing `oxfmt --check`. Don't drop it.
 const absolutePath = filePath.startsWith("/") ? filePath : `${cwd}/${filePath}`;
 async function readEdited(): Promise<string | undefined> {
   try {

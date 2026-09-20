@@ -4,47 +4,42 @@
   "include": ["**/*", ".claude/**/*"],
   "exclude": ["node_modules", "dist", "out", "coverage"],
   "compilerOptions": {
-    // Environment
     "lib": ["ESNext"], // no DOM: a CLI shouldn't compile against window/document
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
     "types": ["bun"],
 
-    // Bundler mode (Bun runs TS directly)
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "noEmit": true,
 
-    // Language surface: TS is "JS + types", nothing else
     "allowJs": false,
-    "erasableSyntaxOnly": true, // no enum/namespace/parameter properties; use `as const` unions
+    "erasableSyntaxOnly": true,
 
-    // Type soundness
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true, // `x?: T` is not `x: T | undefined`
-    "noPropertyAccessFromIndexSignature": true, // dynamic keys must be written obj["key"]
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
     "noUncheckedSideEffectImports": true,
 
-    // Control flow
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "allowUnreachableCode": false, // error, not an editor hint
+    "allowUnreachableCode": false,
     "allowUnusedLabels": false,
 
-    // Dead code (prefix required-but-unused params with `_`)
     "noUnusedLocals": true,
     "noUnusedParameters": true,
 
-    // Print full types in errors instead of truncating with "..."
+    // The edit hook pipes oxlint's diagnostics straight to the agent; truncated types
+    // ("...") cost a round-trip to recover.
     "noErrorTruncation": true,
 
-    // Skips type-checking every .d.ts file, first-party ones included. Third-party .d.ts
-    // often fail strict flags and can't be fixed here; checking them would pressure
-    // loosening our own gates. Write first-party code as .ts, not .d.ts.
+    // The one deliberate loosening: third-party .d.ts often fail these flags and can't be
+    // fixed here, and checking them would pressure loosening our own gates. Write
+    // first-party code as .ts, not .d.ts.
     "skipLibCheck": true
   }
 }
