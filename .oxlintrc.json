@@ -16,6 +16,8 @@
   "rules": {
     "no-unused-vars": "off",
     "no-await-in-loop": "off",
+    "require-await": "off",
+    "typescript/require-await": "error",
     "typescript/prefer-readonly-parameter-types": "off",
     "typescript/no-explicit-any": "error",
     "typescript/no-import-type-side-effects": "error",

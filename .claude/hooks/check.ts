@@ -1,10 +1,7 @@
 // PostToolUse hook: after Claude edits a file, format it with oxfmt, apply oxlint's safe
 // fixes to it, then run oxlint over the project (lint + type-aware rules + TypeScript 7
 // type-check via oxlint-tsgolint).
-//
-// This is what feeds *type* errors back to Claude: tsgo's LSP only pulls diagnostics and
-// Claude Code consumes pushed ones, and while `oxlint --lsp` does push, it publishes lint
-// and type-aware rules only — never the TSxxxx diagnostics. Exit 2 shows stderr to Claude.
+// Exit 2 shows stderr to Claude.
 import { $ } from "bun";
 
 const MAX_LINES = 40;
@@ -26,16 +23,20 @@ const cwd = process.env["CLAUDE_PROJECT_DIR"] ?? process.cwd();
 
 // Formatting is deterministic, so apply it rather than report it. Unsupported or ignored
 // files are skipped silently; a failure means the file doesn't parse (e.g. malformed JSON).
-const fmt = await $`./node_modules/.bin/oxfmt --no-error-on-unmatched-pattern ${filePath}`
-  .cwd(cwd)
-  .quiet()
-  .nothrow();
-if (fmt.exitCode !== 0) {
-  console.error(
-    `oxfmt couldn't format ${filePath}:\n${fmt.stdout.toString()}${fmt.stderr.toString()}`,
-  );
-  process.exit(2);
+async function formatEdited(path: string): Promise<void> {
+  const fmt = await $`./node_modules/.bin/oxfmt --no-error-on-unmatched-pattern ${path}`
+    .cwd(cwd)
+    .quiet()
+    .nothrow();
+  if (fmt.exitCode !== 0) {
+    console.error(
+      `oxfmt couldn't format ${path}:\n${fmt.stdout.toString()}${fmt.stderr.toString()}`,
+    );
+    process.exit(2);
+  }
 }
+
+await formatEdited(filePath);
 
 // Editing a config file can break every source file, so lint after those too.
 const isSource = /\.[cm]?[jt]sx?$/u.test(filePath);
@@ -61,16 +62,13 @@ let fixed = false;
 if (isSource) {
   const before = await readEdited();
   await $`./node_modules/.bin/oxlint --fix ${filePath}`.cwd(cwd).quiet().nothrow();
-  await $`./node_modules/.bin/oxfmt --no-error-on-unmatched-pattern ${filePath}`
-    .cwd(cwd)
-    .quiet()
-    .nothrow();
+  await formatEdited(filePath);
   const after = await readEdited();
   fixed = before !== undefined && after !== undefined && before !== after;
 }
 
 // Lint the whole project: a type change in one file can break another.
-const result = await $`./node_modules/.bin/oxlint --format agent`.cwd(cwd).quiet().nothrow();
+const result = await $`./node_modules/.bin/oxlint`.cwd(cwd).quiet().nothrow();
 if (result.exitCode === 0) {
   // Report an applied fix even on success: Claude's edit is no longer what's on disk.
   if (fixed) {

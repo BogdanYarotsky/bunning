@@ -26,7 +26,7 @@
 - Every command's help ends with an `Examples:` section (`.addHelpText("after", ...)`).
 - Tests use the `run()` helper in `src/cli.test.ts` (it uses `exitOverride()` + `configureOutput()`, so nothing calls `process.exit`).
 - Import test functions from `bun:test`; don't rely on globals (they aren't typed, on purpose — see Known gaps). Every test must reach at least one matcher: `expect.hasAssertions()` runs before each one, so a test that asserts nothing fails.
-- Don't use `.concurrent` in a file whose tests capture process-global state (`console` spies, `process.exitCode`/`cwd`/`env`): `bun test` shares one global per file, so concurrent tests race on it. To speed a large suite up, reach for `bun test --parallel`, which spreads _files_ across workers and gives each a fresh global.
+- Don't use `.concurrent`: the assertion preload's `expect.hasAssertions()` is unsupported in concurrent tests on Bun 1.4.2. Tests that capture process-global state (`console` spies, `process.exitCode`/`cwd`/`env`) also race when run concurrently in one file. To speed a large suite up, use `bun test --parallel`, which spreads _files_ across workers and gives each a fresh global.
 
 ## CLI contract (target; not all implemented yet)
 
