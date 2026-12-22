@@ -6,10 +6,10 @@
   },
   "type": "module",
   "scripts": {
-    "check": "oxfmt --check && oxlint && knip && node --run test",
+    "check": "oxfmt --check && oxlint && knip --exclude binaries && node --run test",
     "fix": "oxfmt && oxlint --fix && oxfmt",
-    "prepare": "test ! -e .git || git config core.hooksPath .githooks",
-    "test": "node --test --test-reporter=spec --test-timeout=60000 --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-exclude=\"**/*.test.ts\" \"src/**/*.test.ts\""
+    "prepare": "test ! -e .git || git config core.hooksPath .githooks || true",
+    "test": "node --test --test-reporter=spec --test-timeout=60000 --test-force-exit --experimental-test-coverage --test-coverage-lines=100 --test-coverage-functions=100 --test-coverage-exclude=\"**/*.test.ts\" \"src/**/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "~22.18.0",

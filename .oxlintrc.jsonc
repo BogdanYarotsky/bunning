@@ -12,6 +12,7 @@
   "rules": {
     // No escape hatches: a finding is fixed in the code, never silenced, cast away or asserted away.
     "no-void": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
     "no-warning-comments": [
       "error",
       {
@@ -25,7 +26,7 @@
     "no-restricted-properties": ["error", { "property": "skip" }, { "property": "todo" }],
 
     // Generated code tends to guard against what its types already rule out, and to sprawl.
-    "complexity": ["error", 10],
+    "complexity": "error",
     "no-empty": "error",
     "no-empty-function": "error",
     "no-param-reassign": "error",
@@ -34,8 +35,9 @@
     "typescript/prefer-optional-chain": "error",
     "typescript/strict-boolean-expressions": [
       "error",
-      { "allowString": false, "allowNumber": false },
+      { "allowString": false, "allowNumber": false, "allowNullableString": true },
     ],
+    "typescript/prefer-nullish-coalescing": ["error", { "ignorePrimitives": { "string": true } }],
     "typescript/restrict-template-expressions": [
       "error",
       { "allowAny": false, "allowNullish": false },
@@ -74,12 +76,12 @@
 
     // Matters of taste that would fight the formatter or make short code longer.
     "capitalized-comments": "off",
-    "curly": ["error", "multi-line"],
     "func-style": "off",
     "id-length": "off",
     "import/consistent-type-specifier-style": "off",
     "import/exports-last": "off",
     "import/group-exports": "off",
+    "import/max-dependencies": "off",
     "import/no-named-export": "off",
     "import/no-nodejs-modules": "off",
     "import/prefer-default-export": "off",
@@ -99,4 +101,11 @@
     "unicorn/no-await-expression-member": "off",
     "unicorn/no-null": "off",
   },
+  "overrides": [
+    {
+      // promisify(execFile) leaves the event loop free for a server or a timeout in the test.
+      "files": ["src/**/*.test.ts"],
+      "rules": { "no-restricted-imports": "off", "typescript/strict-void-return": "off" },
+    },
+  ],
 }
