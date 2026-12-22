@@ -1,4 +1,4 @@
 #!/bin/sh
 # Git points its hooks at this repository through GIT_* variables, which would leak into the tests.
 unset $(git rev-parse --local-env-vars)
-exec npm run --silent check
+exec node --run check

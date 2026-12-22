@@ -2,7 +2,7 @@ import type { Argument, Command, Option, Spec } from "./command.ts";
 
 /** Code names params in camelCase, the command line in kebab-case. */
 export const kebab = (key: string): string =>
-  key.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
+  key.replaceAll(/[A-Z]+/gu, (letters) => `-${letters.toLowerCase()}`);
 
 type Row = readonly [label: string, description: string];
 
@@ -12,9 +12,13 @@ function section(title: string, rows: readonly Row[]) {
   return rows.length === 0 ? [] : [[`${title}:`, ...lines].join("\n")];
 }
 
-function describe({ help, required, default: fallback }: Option) {
-  if (fallback !== undefined) return `${help} (default: ${JSON.stringify(fallback)})`;
-  return required === true ? `${help} (required)` : help;
+function describe({ help, env, required, default: fallback }: Option) {
+  const notes = [
+    ...(required === true ? ["required"] : []),
+    ...(env === undefined ? [] : [`or ${env}`]),
+    ...(fallback === undefined ? [] : [`default: ${JSON.stringify(fallback)}`]),
+  ];
+  return notes.length === 0 ? help : `${help} (${notes.join(", ")})`;
 }
 
 function argumentRow([key, arg]: readonly [string, Argument]): Row {
@@ -22,14 +26,13 @@ function argumentRow([key, arg]: readonly [string, Argument]): Row {
 }
 
 function optionRow([key, option]: readonly [string, Option]): Row {
-  const short = option.short === undefined ? "   " : `-${option.short},`;
   const value = option.type === undefined ? "" : ` <${option.type.hint}>`;
-  return [`${short} --${kebab(key)}${value}`, describe(option)];
+  return [`--${kebab(key)}${value}`, describe(option)];
 }
 
 export function commandHelp(name: string, { summary, args, options }: Spec): string {
   const positionals = Object.entries(args).map(argumentRow);
-  const flags = Object.entries({ ...options, help: { short: "h", help: "show this help" } });
+  const flags = Object.entries({ ...options, help: { help: "show this help" } });
   const usage = [name, ...positionals.map(([label]) => label), "[options]"].join(" ");
   return [
     summary,

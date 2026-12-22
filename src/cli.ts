@@ -11,17 +11,16 @@ const commands = new Map(Object.entries({ commits }));
 async function main([name, ...argv]: readonly string[]) {
   const help = programHelp(pkg.name, commands);
   if (name === undefined) throw new CliError(`missing command\n\n${help}`, USAGE);
-  if (name === "--help" || name === "-h") console.log(help);
-  else if (name === "--version") console.log(pkg.version);
-  else {
-    const command = commands.get(name);
-    if (command === undefined) throw new CliError(`unknown command "${name}"\n\n${help}`, USAGE);
-    await command.run(`${pkg.name} ${name}`, argv);
-  }
+  if (name === "--help" || name === "-h") return help;
+  if (name === "--version") return pkg.version;
+  const command = commands.get(name);
+  if (command === undefined) throw new CliError(`unknown command "${name}"\n\n${help}`, USAGE);
+  return command.run(`${pkg.name} ${name}`, argv);
 }
 
 try {
-  await main(process.argv.slice(2));
+  const result = (await main(process.argv.slice(2))) ?? "";
+  if (result !== "") console.log(result);
 } catch (error) {
   const label = styleText("red", "error:", { stream: process.stderr });
   console.error(label, error instanceof CliError ? error.message : error);

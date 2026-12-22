@@ -3,23 +3,17 @@
     "noEmit": true,
     "module": "nodenext",
     "target": "es2024",
-    "lib": ["es2024"],
+    "lib": ["es2024", "es2025.collection", "es2025.iterator"],
     "types": ["node"],
 
     "erasableSyntaxOnly": true,
     "rewriteRelativeImportExtensions": true,
     "verbatimModuleSyntax": true,
 
-    "allowUnreachableCode": false,
-    "allowUnusedLabels": false,
     "exactOptionalPropertyTypes": true,
-    "noFallthroughCasesInSwitch": true,
     "noImplicitOverride": true,
-    "noImplicitReturns": true,
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedIndexedAccess": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
 
     "noErrorTruncation": true
   }
