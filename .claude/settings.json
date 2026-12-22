@@ -1,15 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "bunning": {
-      "source": {
-        "source": "directory",
-        "path": "./claude-plugins"
-      }
-    }
-  },
-  "enabledPlugins": {
-    "ts7-lsp@bunning": true
-  },
   "hooks": {
     "PostToolUse": [
       {
@@ -17,8 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun \"${CLAUDE_PROJECT_DIR}/.claude/hooks/check.ts\"",
-            "timeout": 60
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && npm run --silent fix >&2 || exit 2"
           }
         ]
       }

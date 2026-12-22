@@ -1,45 +1,26 @@
 {
-  // `**` skips dot-directories: list any that hold TypeScript, or their files get linted
-  // without these compiler settings. Check with `bunx tsc --showConfig`.
-  "include": ["**/*", ".claude/**/*"],
-  "exclude": ["node_modules", "dist", "out", "coverage"],
   "compilerOptions": {
-    "lib": ["ESNext"], // no DOM: a CLI shouldn't compile against window/document
-    "target": "ESNext",
-    "module": "Preserve",
-    "moduleDetection": "force",
-    "types": ["bun"],
-
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
     "noEmit": true,
+    "module": "nodenext",
+    "target": "es2024",
+    "lib": ["es2024"],
+    "types": ["node"],
 
-    "allowJs": false,
     "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
+    "verbatimModuleSyntax": true,
 
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noPropertyAccessFromIndexSignature": true,
-    "noUncheckedSideEffectImports": true,
-
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitOverride": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-
+    "exactOptionalPropertyTypes": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
 
-    // The edit hook pipes oxlint's diagnostics straight to the agent; truncated types
-    // ("...") cost a round-trip to recover.
-    "noErrorTruncation": true,
-
-    // The one deliberate loosening: third-party .d.ts often fail these flags and can't be
-    // fixed here, and checking them would pressure loosening our own gates. Write
-    // first-party code as .ts, not .d.ts.
-    "skipLibCheck": true
+    "noErrorTruncation": true
   }
 }

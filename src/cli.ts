@@ -1,18 +1,29 @@
-#!/usr/bin/env bun
-import { Command } from "@commander-js/extra-typings";
+#!/usr/bin/env node
+import { styleText } from "node:util";
 
-import pkg from "../package.json";
-import { greetCommand } from "./commands/greet.ts";
+import pkg from "../package.json" with { type: "json" };
+import { commits } from "./commands/commits.ts";
+import { CliError, FAILURE, USAGE } from "./errors.ts";
+import { programHelp } from "./help.ts";
 
-export function createProgram() {
-  return new Command()
-    .name("bunning")
-    .description("Example Bun CLI")
-    .version(pkg.version)
-    .showHelpAfterError()
-    .addCommand(greetCommand());
+const commands = new Map(Object.entries({ commits }));
+
+async function main([name, ...argv]: readonly string[]) {
+  const help = programHelp(pkg.name, commands);
+  if (name === undefined) throw new CliError(`missing command\n\n${help}`, USAGE);
+  if (name === "--help" || name === "-h") console.log(help);
+  else if (name === "--version") console.log(pkg.version);
+  else {
+    const command = commands.get(name);
+    if (command === undefined) throw new CliError(`unknown command "${name}"\n\n${help}`, USAGE);
+    await command.run(`${pkg.name} ${name}`, argv);
+  }
 }
 
-if (import.meta.main) {
-  await createProgram().parseAsync();
+try {
+  await main(process.argv.slice(2));
+} catch (error) {
+  const label = styleText("red", "error:", { stream: process.stderr });
+  console.error(label, error instanceof CliError ? error.message : error);
+  process.exitCode = error instanceof CliError ? error.exitCode : FAILURE;
 }

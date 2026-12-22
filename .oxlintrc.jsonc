@@ -1,0 +1,97 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error",
+    "pedantic": "error",
+    "style": "error",
+  },
+  "options": { "typeAware": true, "typeCheck": true, "respectEslintDisableDirectives": false },
+  "rules": {
+    // No escape hatches: a finding is fixed in the code, never silenced, cast away or asserted away.
+    "no-void": "error",
+    "no-warning-comments": [
+      "error",
+      { "terms": ["oxlint-disable", "@ts-", "node:coverage"], "location": "anywhere" },
+    ],
+    "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "unicorn/no-abusive-eslint-disable": "error",
+
+    // Generated code tends to guard against what its types already rule out, and to sprawl.
+    "complexity": ["error", 10],
+    "no-empty": "error",
+    "no-param-reassign": "error",
+    "typescript/explicit-module-boundary-types": "error",
+    "typescript/no-unnecessary-condition": "error",
+    "typescript/prefer-optional-chain": "error",
+    "typescript/strict-boolean-expressions": [
+      "error",
+      { "allowString": false, "allowNumber": false },
+    ],
+    "typescript/restrict-template-expressions": [
+      "error",
+      { "allowAny": false, "allowNullish": false },
+    ],
+
+    // Zero runtime dependencies, one kind of module.
+    "import/no-cycle": "error",
+    "import/no-default-export": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "node:child_process",
+            "message": "Use exec() or capture(): they check exit codes and forward signals.",
+          },
+        ],
+        "patterns": [
+          {
+            "group": ["*", "!node:*", "!node:*/*", "!./**", "!../**"],
+            "message": "Only node: built-ins and local files.",
+          },
+        ],
+      },
+    ],
+
+    // process.exit() drops output that is still being written; throw a CliError instead.
+    "unicorn/no-process-exit": "error",
+
+    // node:test tracks a bare test() by itself; .skip, .only and .todo stay reported.
+    "typescript/no-floating-promises": [
+      "error",
+      { "allowForKnownSafeCalls": [{ "from": "package", "name": "test", "package": "node:test" }] },
+    ],
+
+    // Matters of taste that would fight the formatter or make short code longer.
+    "curly": ["error", "multi-line"],
+    "func-style": "off",
+    "id-length": "off",
+    "import/consistent-type-specifier-style": "off",
+    "import/exports-last": "off",
+    "import/group-exports": "off",
+    "import/no-named-export": "off",
+    "import/no-nodejs-modules": "off",
+    "import/prefer-default-export": "off",
+    "init-declarations": "off",
+    "max-statements": "off",
+    "no-await-in-loop": "off",
+    "no-continue": "off",
+    "no-magic-numbers": "off",
+    "no-ternary": "off",
+    "one-var": "off",
+    "sort-imports": "off",
+    "sort-keys": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "unicorn/custom-error-definition": "off",
+    "unicorn/no-array-callback-reference": "off",
+    "unicorn/no-null": "off",
+  },
+  "overrides": [
+    { "files": ["src/exec.ts", "src/**/*.test.ts"], "rules": { "no-restricted-imports": "off" } },
+  ],
+}
