@@ -71,16 +71,24 @@
     "eslint-js/no-restricted-syntax": [
       "error",
       {
-        "selector": "CallExpression[callee.name='execFileSync'] Property[key.name='shell']",
+        "selector": "CatchClause:not(:has(ThrowStatement, [name=/^(push|exitCode)$/]))",
+        "message": "A swallowed error looks like success: rethrow or collect it.",
+      },
+      {
+        "selector": "[callee.name='fetch']:not(:has([key.name='signal']))",
+        "message": "fetch() needs a time limit: signal: AbortSignal.timeout(ms).",
+      },
+      {
+        "selector": "Program:has([callee.name='fetch']):not(:has([name=/^(ok|status)$/]))",
+        "message": "fetch() resolves on 404 and 500 too: check response.ok.",
+      },
+      {
+        "selector": "[callee.name='execFileSync'] [key.name='shell']",
         "message": "No shell: pass the arguments as a list.",
       },
       {
-        "selector": "CallExpression[callee.name='execFileSync'][arguments.0.value=/(^|\\/)(ba|da|z)?sh$/] > ArrayExpression > Literal[value=/^-[a-z]*c$/]",
+        "selector": "[arguments.0.value=/^(.*\\/)?(ba|da|z)?sh$/] > ArrayExpression > [value=/^-[a-z]*c$/]",
         "message": "No shell: run the program itself.",
-      },
-      {
-        "selector": "Program:has(CallExpression[callee.name='fetch']):not(:has(Identifier[name=/^(ok|status)$/]))",
-        "message": "fetch() resolves on 404 and 500 too: check response.ok.",
       },
     ],
 
