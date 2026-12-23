@@ -23,6 +23,7 @@
     ],
     "typescript/consistent-type-assertions": ["error", { "assertionStyle": "never" }],
     "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
     "typescript/no-non-null-assertion": "error",
     "no-restricted-properties": ["error", { "property": "skip" }, { "property": "todo" }],
 
@@ -45,9 +46,16 @@
       { "allowAny": false, "allowNullish": false },
     ],
 
+    "typescript/restrict-plus-operands": [
+      "error",
+      { "allowNullish": false, "allowNumberAndString": false },
+    ],
+
     // Zero runtime dependencies, one kind of module.
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level-if-only-type-imports"],
     "import/no-cycle": "error",
     "import/no-default-export": "error",
+    "unicorn/prefer-module": "error",
     "no-restricted-imports": [
       "error",
       {
@@ -68,6 +76,9 @@
     ],
 
     // Failures and injections that look like working code.
+    "preserve-caught-error": ["error", { "requireCatchParameter": true }],
+    "promise/prefer-await-to-then": ["error", { "strict": true }],
+    "typescript/switch-exhaustiveness-check": ["error", { "requireDefaultForNonUnion": true }],
     "eslint-js/no-restricted-syntax": [
       "error",
       {
@@ -105,7 +116,6 @@
     "capitalized-comments": "off",
     "func-style": "off",
     "id-length": "off",
-    "import/consistent-type-specifier-style": "off",
     "import/exports-last": "off",
     "import/group-exports": "off",
     "import/max-dependencies": "off",

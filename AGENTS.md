@@ -19,6 +19,6 @@ The tools enforce the style, so this file lists only what they can't check:
 - SIGINT and SIGTERM end the CLI at once: `catch`, `finally` and `exit` handlers don't run.
 - `execFileSync()` fails with `ENOBUFS` when it has to return more than 1 MB. Raise `maxBuffer`, or stream.
 - Node only strips types. It ignores `tsconfig.json` and runs everything else as written, so a decorator passes the type check and then fails.
-- `target`, `lib` and `@types/node` match the oldest Node in `engines`. Raise all four together.
+- `lib` and `@types/node` match the oldest Node in `engines`. Raise all three together.
 - npm skips releases younger than 7 days (`.npmrc`), so asking for a newer one fails with `ETARGET`. Take the version before it.
 - oxlint reports the type errors too, through `oxlint-tsgolint`. There is no `tsc`.

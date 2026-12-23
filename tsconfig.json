@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "module": "nodenext",
-    "target": "es2025",
     "lib": ["es2025"],
     "types": ["node"],
 
@@ -9,6 +8,7 @@
     "rewriteRelativeImportExtensions": true,
     "verbatimModuleSyntax": true,
 
+    "allowUnreachableCode": false,
     "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
     "noImplicitReturns": true,
