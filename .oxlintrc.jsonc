@@ -30,6 +30,7 @@
     "no-empty": "error",
     "no-empty-function": "error",
     "no-param-reassign": "error",
+    "no-var": "error",
     "typescript/explicit-module-boundary-types": "error",
     "typescript/no-unnecessary-condition": "error",
     "typescript/prefer-optional-chain": "error",
