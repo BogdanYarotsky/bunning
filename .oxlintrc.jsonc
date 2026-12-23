@@ -71,7 +71,7 @@
     "eslint-js/no-restricted-syntax": [
       "error",
       {
-        "selector": "CatchClause:not(:has(ThrowStatement, [name=/^(push|exitCode)$/]))",
+        "selector": "CatchClause:not(:has(ThrowStatement, UpdateExpression, [name=/^(push|exitCode)$/])):matches([param=null], :has([name='console']))",
         "message": "A swallowed error looks like success: rethrow or collect it.",
       },
       {

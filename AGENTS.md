@@ -2,6 +2,8 @@
 
 `npm run check` is the gate, and it has to pass before a change is done. Never loosen it to get there: no weaker lint, type or coverage settings, no suppressions, no skipped tests. Fix the code, or stop and ask.
 
+When you fix a mistake that could happen anywhere in the codebase, consider making it a rule, so that it can't come back: a built-in oxlint rule if there is one, otherwise a short pattern under `no-restricted-syntax`.
+
 The tools enforce the style, so this file lists only what they can't check:
 
 - `src/commands/doctor.ts` is the model for a command. Use what Node ships before writing a helper, and share code only once a second command needs it.
