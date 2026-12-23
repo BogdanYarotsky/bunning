@@ -8,7 +8,7 @@ git: git version 2.53.0
 node: v24.24.0
 ```
 
-It needs Node 22.18 or newer, in a build that includes TypeScript support. Builds from nodejs.org and the `node` Docker images do; Ubuntu's `apt` package doesn't. To check, `node -p process.features.typescript` should print `strip`.
+It needs Node 24.19 or newer, in a build that includes TypeScript support. Builds from nodejs.org and the `node` Docker images do; Ubuntu's `apt` package doesn't. To check, `node -p process.features.typescript` should print `strip`.
 
 ## Start a tool
 
