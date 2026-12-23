@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "import", "promise"],
+  "jsPlugins": [{ "name": "eslint-js", "specifier": "oxlint-plugin-eslint" }],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -63,6 +64,23 @@
             "message": "Only node: built-ins and local files.",
           },
         ],
+      },
+    ],
+
+    // Failures and injections that look like working code.
+    "eslint-js/no-restricted-syntax": [
+      "error",
+      {
+        "selector": "CallExpression[callee.name='execFileSync'] Property[key.name='shell']",
+        "message": "No shell: pass the arguments as a list.",
+      },
+      {
+        "selector": "CallExpression[callee.name='execFileSync'][arguments.0.value=/(^|\\/)(ba|da|z)?sh$/] > ArrayExpression > Literal[value=/^-[a-z]*c$/]",
+        "message": "No shell: run the program itself.",
+      },
+      {
+        "selector": "Program:has(CallExpression[callee.name='fetch']):not(:has(Identifier[name=/^(ok|status)$/]))",
+        "message": "fetch() resolves on 404 and 500 too: check response.ok.",
       },
     ],
 
