@@ -11,7 +11,7 @@ The tools enforce the style, so this file lists only what they can't check:
 - `execFileSync()` returns the output with `encoding: "utf8"` and streams it with `stdio: "inherit"`.
 - Secrets stay in `process.env`, which programs inherit. Check them with `if (!token)`, because an unset variable often arrives empty. Never pass them as arguments: a failed program's arguments and captured output are printed.
 - Parsed JSON is `unknown`. Check it with `typeof` and `in`, or ask the program for plain text. A type predicate that checks less than it claims is a cast.
-- Test a command by running the CLI, as `src/cli.test.ts` does. To test one that calls an external program, put a stub with that name first on `PATH`; for an HTTP API, start a `createServer()` in the test.
+- Test a command by running the CLI, as `src/cli.test.ts` does. To test one that calls an external program, make a folder of stubs the whole `PATH`, so that nothing real runs; for an HTTP API, start a `createServer()` in the test.
 - Comments say why, never what.
 
 ## Things that surprise
