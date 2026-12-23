@@ -131,9 +131,20 @@
   },
   "overrides": [
     {
-      // promisify(execFile) leaves the event loop free for a server or a timeout in the test.
       "files": ["src/**/*.test.ts"],
-      "rules": { "no-restricted-imports": "off", "typescript/strict-void-return": "off" },
+      "rules": {
+        // With no way to import the code, only running the CLI can cover it.
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              { "group": ["*", "!node:*", "!node:*/*"], "message": "Test through the CLI." },
+            ],
+          },
+        ],
+        // promisify(execFile) leaves the event loop free for a server or a timeout in the test.
+        "typescript/strict-void-return": "off",
+      },
     },
   ],
 }
