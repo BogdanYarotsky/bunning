@@ -122,6 +122,7 @@
     "require-await": "off", // typescript/require-await also accepts a returned promise
     "sort-imports": "off",
     "sort-keys": "off",
+    "typescript/consistent-return": "off", // noImplicitReturns also accepts a switch that covers every case
     "typescript/prefer-readonly-parameter-types": "off",
     "unicorn/custom-error-definition": "off",
     "unicorn/no-array-callback-reference": "off",
